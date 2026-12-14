@@ -1,0 +1,73 @@
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: test/k6/tests/ecommerce-load.test.js
+ web dashboard: http://127.0.0.1:5665
+        output: json (/tmp/metrics.json)
+     scenarios: (100.00%) 2 scenarios, 80 max VUs, 4m30s max duration (incl. graceful stop):
+              * carga_fechada: Up to 15 looping VUs for 1m50s over 3 stages (gracefulRampDown: 10s, exec: jornadaDeCompra, gracefulStop: 30s)
+              * carga_aberta: Up to 40.00 iterations/s for 2m0s over 3 stages (maxVUs: 30-80, exec: navegacaoECheckout, startTime: 2m0s, gracefulStop: 30s)
+time="2026-12-13T21:12:41-03:00" level=info msg="setup(): token do admin gerado, 50 categorias carregadas" source=console
+time="2026-12-13T21:15:02-03:00" level=warning msg="Insufficient VUs, reached 80 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=carga_aberta
+================= RESULTADO POR ENDPOINT x SLO =================
+Endpoint                   Reqs     Média       p95    Erros  Situação
+GET /status                   1     5.0ms     5.0ms    0.00%  ok
+POST /auth/register         171    20.0ms    33.5ms    0.00%  ok
+POST /auth/login            252    13.6ms    28.8ms    0.00%  ok
+GET /auth/me                171     1.8ms    16.5ms    0.00%  ok
+GET /categories               1     0.6ms     0.6ms    0.00%  ok
+GET /products              1683  1098.5ms  2501.2ms    0.00%  FORA DO SLO (latência)
+GET /products/:id          1716     0.6ms     0.9ms    0.00%  ok
+GET /products/:id/stock    1683     0.4ms     0.7ms    0.00%  ok
+POST /products               33     1.4ms     1.9ms    0.00%  ok
+GET /search/products       1683  1359.6ms  2002.2ms    0.00%  FORA DO SLO (latência)
+GET /cart                   746     0.6ms     0.9ms    0.00%  ok
+POST /cart/items            746     0.8ms     1.2ms    0.00%  ok
+POST /orders                746    51.6ms    52.4ms   89.41%  FORA DO SLO (erros)
+GET /orders                 746    51.1ms    51.9ms   30.56%  FORA DO SLO (erros)
+GET /orders/:id              79     0.7ms     1.1ms    0.00%  ok
+--- Thresholds ---
+  ✗ app_errors: rate<0.01
+  ✓ app_errors{endpoint:GET /auth/me}: rate<0.01
+  ✓ app_errors{endpoint:GET /cart}: rate<0.01
+  ✓ app_errors{endpoint:GET /categories}: rate<0.01
+  ✓ app_errors{endpoint:GET /orders/:id}: rate<0.01
+  ✗ app_errors{endpoint:GET /orders}: rate<0.01
+  ✓ app_errors{endpoint:GET /products/:id/stock}: rate<0.01
+  ✓ app_errors{endpoint:GET /products/:id}: rate<0.01
+  ✓ app_errors{endpoint:GET /products}: rate<0.01
+  ✓ app_errors{endpoint:GET /search/products}: rate<0.01
+  ✓ app_errors{endpoint:GET /status}: rate<0.01
+  ✓ app_errors{endpoint:POST /auth/login}: rate<0.01
+  ✓ app_errors{endpoint:POST /auth/register}: rate<0.01
+  ✓ app_errors{endpoint:POST /cart/items}: rate<0.01
+  ✗ app_errors{endpoint:POST /orders}: rate<0.01
+  ✓ app_errors{endpoint:POST /products}: rate<0.01
+  ✓ checkout_duration: p(95)<3000
+  ✗ checks: rate>0.95
+  ✓ http_req_duration: avg<400
+  ✗ http_req_duration: p(95)<1000
+  ✓ http_req_duration{endpoint:GET /auth/me}: avg<400
+  ✓ http_req_duration{endpoint:GET /cart}: avg<400
+  ✓ http_req_duration{endpoint:GET /categories}: avg<400
+  ✓ http_req_duration{endpoint:GET /orders/:id}: avg<400
+  ✓ http_req_duration{endpoint:GET /orders}: avg<400
+  ✓ http_req_duration{endpoint:GET /products/:id/stock}: avg<400
+  ✓ http_req_duration{endpoint:GET /products/:id}: avg<400
+  ✗ http_req_duration{endpoint:GET /products}: avg<400
+  ✗ http_req_duration{endpoint:GET /search/products}: avg<400
+  ✓ http_req_duration{endpoint:GET /status}: avg<400
+  ✓ http_req_duration{endpoint:POST /auth/login}: avg<400
+  ✓ http_req_duration{endpoint:POST /auth/register}: avg<400
+  ✓ http_req_duration{endpoint:POST /cart/items}: avg<400
+  ✓ http_req_duration{endpoint:POST /orders}: avg<400
+  ✓ http_req_duration{endpoint:POST /products}: avg<400
+  ✗ http_req_failed: rate<0.05
+  ✓ login_duration: avg<300
+checks: 91.11% (16002 ok / 1562 falhas)
+http_reqs: 11203 | iterações: 1683
+usuários cadastrados: 171 | pedidos criados: 79 | produtos criados: 33
+time="2026-12-13T21:16:45-03:00" level=error msg="thresholds on metrics 'app_errors, app_errors{endpoint:GET /orders}, app_errors{endpoint:POST /orders}, checks, http_req_duration, http_req_duration{endpoint:GET /products}, http_req_duration{endpoint:GET /search/products}, http_req_failed' have been crossed"

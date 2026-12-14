@@ -65,7 +65,8 @@ e abra `http://localhost:5665`.
 |---|---|
 | `dashboard.html` | Web dashboard do k6 exportado (entregável 2) |
 | `endpoints-slo.md` | Tabela por endpoint: requests, média, p95, máx, % erros e situação no SLO |
-| `summary.json` | Resumo completo do k6 em JSON |
+| `summary.json` | Resumo completo do k6 em JSON (gerado a cada execução) |
+| `run-output.txt` | Saída do terminal da execução de referência |
 
 > **O k6 termina com código de saída 99.** Isso é esperado: os thresholds
 > reproduzem o SLO e a API viola o SLO em 4 endpoints (veja a seção de resultados).
