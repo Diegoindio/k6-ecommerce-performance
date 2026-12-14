@@ -1,0 +1,42 @@
+[
+  {
+    "q": "notebook",
+    "category": "Computers"
+  },
+  {
+    "q": "smartphone",
+    "category": "Smartphones"
+  },
+  {
+    "q": "headphone",
+    "category": "Audio"
+  },
+  {
+    "q": "keyboard",
+    "category": "Gaming"
+  },
+  {
+    "q": "monitor",
+    "category": "Electronics"
+  },
+  {
+    "q": "livro",
+    "category": "Books"
+  },
+  {
+    "q": "cadeira",
+    "category": "Home"
+  },
+  {
+    "q": "camera",
+    "category": "Electronics"
+  },
+  {
+    "q": "tv",
+    "category": "Home"
+  },
+  {
+    "q": "shoes",
+    "category": "Sports"
+  }
+]
